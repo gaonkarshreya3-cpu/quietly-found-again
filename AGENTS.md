@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## LostLink architecture
+- Keep public report fields and private verification details in separate RLS-protected tables so public listings cannot disclose evidence.
+- Use transactional database functions for claims, report changes and two-party return confirmation; browsers have read-only access to workflow state.
+- Public listings load through an anonymous server function and Query options; owner data loads only within the authenticated layout.
+- Keep auth identity in Cloud Auth without a profiles table, and store administrator permissions exclusively in the protected user_roles table.
+- Store report photos in a private bucket with user-folder upload access and report-visibility read policies.

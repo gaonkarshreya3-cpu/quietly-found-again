@@ -1,0 +1,3 @@
+create policy upload_report_image on storage.objects for insert to authenticated with check(bucket_id='report-images' and (storage.foldername(name))[1]=auth.uid()::text and lower(storage.extension(name)) in('jpg','jpeg','png','webp'));
+create policy view_report_image on storage.objects for select to anon,authenticated using(bucket_id='report-images' and exists(select 1 from public.reports r where r.image_path=name and (r.status in('active','return_in_progress','returned') or r.owner_id=auth.uid() or public.is_admin())));
+create policy delete_own_image on storage.objects for delete to authenticated using(bucket_id='report-images' and (storage.foldername(name))[1]=auth.uid()::text);

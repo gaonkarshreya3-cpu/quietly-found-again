@@ -1,0 +1,9 @@
+import {createFileRoute} from '@tanstack/react-router';
+import {useSuspenseQuery} from '@tanstack/react-query';
+import {useState,type FormEvent} from 'react';
+import {personalOptions,pageHead} from '@/components/lostlink/data';
+import {Workspace} from '@/components/lostlink/workspace';
+import {Button} from '@/components/ui/button';
+import {supabase} from '@/integrations/supabase/client';
+export const Route=createFileRoute('/_authenticated/account')({head:()=>pageHead('My account','Manage your LostLink account and securely update your password.'),loader:({context})=>context.queryClient.ensureQueryData(personalOptions),component:Account});
+function Account(){const {data}=useSuspenseQuery(personalOptions);const [message,setMessage]=useState(''),[busy,setBusy]=useState(false);async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const password=String(f.get('password'));if(password!==f.get('confirm')){setMessage('Passwords don’t match.');return;}setBusy(true);const {error}=await supabase.auth.updateUser({password,current_password:String(f.get('current'))});setMessage(error?error.message:'Your password has been updated.');setBusy(false);}return <Workspace title="Your campus account."><div className="account-info"><strong>{data.user.email}</strong><p>Your email is private. No personal profile data is stored.</p></div><form className="report-form" onSubmit={submit}><h2>Change password</h2><label>Current password<input name="current" type="password" autoComplete="current-password" required/></label><label>New password<input name="password" type="password" autoComplete="new-password" required minLength={8}/></label><label>Confirm new password<input name="confirm" type="password" required minLength={8}/></label><Button disabled={busy}>Update password</Button>{message&&<p role="status" className="form-message">{message}</p>}</form></Workspace>}

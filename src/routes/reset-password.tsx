@@ -1,0 +1,7 @@
+import {createFileRoute} from '@tanstack/react-router';
+import {useState,useEffect,type FormEvent} from 'react';
+import {supabase} from '@/integrations/supabase/client';
+import {Button} from '@/components/ui/button';
+import {pageHead} from '@/components/lostlink/data';
+export const Route=createFileRoute('/reset-password')({head:()=>pageHead('Reset your password','Set a new password securely for your LostLink account.'),component:Reset});
+function Reset(){const [valid,setValid]=useState(false),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);useEffect(()=>{setValid(new URLSearchParams(window.location.hash.slice(1)).get('type')==='recovery');},[]);async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const password=String(f.get('password'));if(password!==f.get('confirm')){setMessage('Passwords don’t match.');return;}setBusy(true);const {error}=await supabase.auth.updateUser({password});setMessage(error?error.message:'Your password has been updated. You can now sign in.');setBusy(false);}return <main className="container narrow-page"><h1>A fresh password.</h1>{valid?<form onSubmit={submit}><label>New password<input type="password" name="password" required minLength={8}/></label><label>Confirm password<input name="confirm" type="password" required minLength={8}/></label><Button disabled={busy}>Update password</Button></form>:<p>Open the secure recovery link in your email to reset your password.</p>}<p role="status">{message}</p></main>}

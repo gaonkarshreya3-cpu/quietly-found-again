@@ -1,23 +1,15 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { ArrowUpRight,Search,MapPin,ShieldCheck,HeartHandshake,Plus,SlidersHorizontal,ArrowRight,Sparkles } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useState } from 'react';
+import hero from '@/assets/lostlink-hero.asset.json';
+import { publicOptions,pageHead } from '@/components/lostlink/data';
+import { ItemCard,Empty } from '@/components/lostlink/items';
+export const Route=createFileRoute('/')({head:()=>{const h=pageHead('Lost something? Let’s bring it back!','LostLink connects lost belongings with the people who miss them. Your friendly, secure campus lost-and-found companion.');return {...h,meta:[...h.meta,{property:'og:image',content:hero.url},{name:'twitter:image',content:hero.url}]};},loader:({context})=>context.queryClient.ensureQueryData(publicOptions),component:Home});
+function Home(){const {data}=useSuspenseQuery(publicOptions);const [tab,setTab]=useState('all');const [search,setSearch]=useState('');const items=data.reports.filter(r=>r.status==='active'&&(tab==='all'||r.kind===tab)&&(r.title+' '+r.location).toLowerCase().includes(search.toLowerCase())).slice(0,4);
+return <><section className="home-hero"><img className="hero-art" src={hero.url} alt="Linky, our mint-green detective, with a backpack, books, keys and headphones"/><div className="container hero-inner"><div className="hero-copy"><span className="hero-badge"><span/> LITTLE THINGS. BIG CONNECTIONS.</span><h1>Lost something?<br/>Let’s bring it <span className="underlined">back.</span></h1><p>From missing keys to your favourite hoodie.<br/>A little campus kindness goes a long way.<br/>Find it, claim it, and get back to your day.</p><div className="hero-buttons"><Button size="lg" asChild><Link to="/report" search={{kind:'lost'}}><Search/>I lost something<ArrowUpRight/></Link></Button><Button variant="coral" size="lg" asChild><Link to="/report" search={{kind:'found'}}><Plus/>I found something<ArrowUpRight/></Link></Button></div><div className="hero-reassurance"><ShieldCheck size={15}/><span>Safe. Private. Made for your campus.</span></div></div><span className="linky-caption">Meet Linky, your campus detective <span>↗</span></span></div></section>
+<section className="stats-band"><div className="container stats-inner"><div className="stats-intro"><span className="small-flower">✳</span><p>Good things find<br/><strong>their way back.</strong></p></div><div className="stat"><strong>{data.stats?.returned??0}<span>↗</span></strong><span>Items reunited</span></div><div className="stat"><strong>{data.stats?.lost??0}</strong><span>Lost items to find</span></div><div className="stat"><strong>{data.stats?.found??0}</strong><span>Found & waiting</span></div><div className="stats-end"><HeartHandshake/><span>Small acts.<br/>Happy reunions.</span></div></div></section>
+<section className="container recent-section"><div className="section-heading"><div><span className="eyebrow">THE CAMPUS NOTICEBOARD</span><h2>A little lost. A little found.</h2><p>Spot something familiar? Your next happy reunion starts here.</p></div><Button variant="outline" asChild><Link to="/browse">Browse all items<ArrowUpRight/></Link></Button></div><div className="noticeboard-toolbar"><div className="segmented">{[{id:'all',label:'All items'},{id:'lost',label:'Lost items'},{id:'found',label:'Found items'}].map(t=><Button key={t.id} variant={tab===t.id?'default':'ghost'} onClick={()=>setTab(t.id)}>{t.label}{t.id==='all'&&<span className="tab-count">{data.reports.filter(r=>r.status==='active').length}</span>}</Button>)}</div><div className="noticeboard-search"><Search size={17}/><input aria-label="Search recent items" placeholder="Search for your something…" value={search} onChange={e=>setSearch(e.target.value)}/><Button variant="ghost" size="icon" asChild title="Search filters"><Link to="/browse"><SlidersHorizontal size={17}/></Link></Button></div></div>{items.length?<div className="item-grid">{items.map(r=><ItemCard key={r.id} report={r}/>)}</div>:<Empty title={search?'No items match your search':'A fresh start for your campus'} text={search?'Try another item name or campus location.':'No active reports yet. Be the first to help something find its way home.'}/> }</section>
+<section className="how-band"><div className="container"><div className="section-heading"><div><span className="eyebrow">LESS PANIC. MORE REUNIONS.</span><h2>Lost to found, in three little steps.</h2></div><Link to="/how-it-works" className="text-link">The full story<ArrowUpRight size={16}/></Link></div><div className="steps-grid"><div><span className="step-icon tone-blue"><Search/><span>01</span></span><h3>Tell us what’s missing.</h3><p>Lost or found? Share a few details and the last campus location.</p></div><div><span className="step-icon tone-yellow"><Sparkles/><span>02</span></span><h3>Let the dots connect.</h3><p>Discover possible matches and privately verify what’s yours.</p></div><div><span className="step-icon tone-mint"><HeartHandshake/><span>03</span></span><h3>Make someone’s day.</h3><p>Arrange a safe campus handover. One small act, one happy reunion.</p></div></div></div></section><section className="container kindness-section"><MapPin/><div><span className="eyebrow">A CAMPUS THAT LOOKS OUT FOR EACH OTHER</span><h2>Your things matter.<br/>So does your peace of mind.</h2></div><Button asChild size="lg"><Link to="/auth">Find your campus connection<ArrowRight/></Link></Button></section></>;
 }
