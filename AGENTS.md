@@ -35,3 +35,6 @@ use the editor.
 - Public listings load through an anonymous server function and Query options; owner data loads only within the authenticated layout.
 - Keep auth identity in Cloud Auth without a profiles table, and store administrator permissions exclusively in the protected user_roles table.
 - Store report photos in a private bucket with user-folder upload access and report-visibility read policies.
+- Create submission notifications in the report INSERT transaction with a unique recipient/report event index so successful reports cannot lose or duplicate their notification.
+- Verify administrator roles through authenticated server functions before privileged account/notification review; deny the admin route in its loader and hide only its existing navigation entry for students.
+- Refresh notification queries every 15 seconds while mounted, as this project has no notification Realtime publication.

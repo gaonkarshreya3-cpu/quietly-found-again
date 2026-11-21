@@ -1,4 +1,8 @@
 # LostLink roadmap
+- [ ] Change only the requested lavender block (waiting for target clarification).
+- [ ] Persist lost/found submission notifications and update unread counts.
+- [ ] Secure administrator navigation, dashboard access and account assignment (waiting for account email).
+- [ ] Verify reporting, notification persistence and administrator/student access.
 - [ ] Establish the illustrated identity and public home.
 - [ ] Connect accounts, report storage, public browsing and private report details.
 - [ ] Implement matching, private claims, claim review and two-party returns.

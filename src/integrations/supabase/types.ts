@@ -94,6 +94,7 @@ export type Database = {
         Row: {
           claim_id: string | null
           created_at: string
+          event_type: string | null
           id: string
           is_read: boolean
           report_id: string | null
@@ -103,6 +104,7 @@ export type Database = {
         Insert: {
           claim_id?: string | null
           created_at?: string
+          event_type?: string | null
           id?: string
           is_read?: boolean
           report_id?: string | null
@@ -112,6 +114,7 @@ export type Database = {
         Update: {
           claim_id?: string | null
           created_at?: string
+          event_type?: string | null
           id?: string
           is_read?: boolean
           report_id?: string | null
