@@ -1,5 +1,5 @@
 # LostLink roadmap
-- [ ] Change only the requested lavender block (waiting for target clarification).
+- [x] Change every dark-purple filled button to #BC96CD, preserving all other colours and button layout; checked desktop and mobile.
 - [x] Persist lost/found submission notifications and update unread counts.
 - [x] Secure administrator navigation and dashboard access.
 - [x] Verify lost/found submission, persistence after refresh and sign-in, unread badges, marking as read, duplicate prevention and student access denial.

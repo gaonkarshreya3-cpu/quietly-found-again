@@ -38,3 +38,4 @@ use the editor.
 - Create submission notifications in the report INSERT transaction with a unique recipient/report event index so successful reports cannot lose or duplicate their notification.
 - Verify administrator roles through authenticated server functions before privileged account/notification review; deny the admin route in its loader and hide only its existing navigation entry for students.
 - Refresh notification queries every 15 seconds while mounted, as this project has no notification Realtime publication.
+- Theme filled primary buttons through a dedicated button colour token so button palette changes do not recolour navigation, badges or other primary accents.

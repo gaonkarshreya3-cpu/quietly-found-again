@@ -73,5 +73,5 @@ where lower(u.email) = lower('YOUR_REGISTERED_EMAIL');
 - Live regression tests verified duplicate prevention and rejection of student administrator assignment.
 - Student navigation and direct `/admin` denial were checked in the browser.
 - The first administrator has not been assigned: account confirmation is still required, and administrator-only actions remain unverified.
-- Lavender styling is unchanged until the exact target is confirmed: the application contains a report heading and a How it works button with this wording, but no matching modal was found.
+- The clarified colour request applies to all formerly dark-purple filled buttons: they now use #BC96CD with dark readable text. Navigation, page backgrounds, coral buttons and other colours are unchanged.
 - An intermittent existing item-detail hydration warning appeared during repeated browser visits; reporting and notifications completed. No unrelated page redesign or workflow change was made.
