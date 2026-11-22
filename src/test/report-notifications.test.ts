@@ -46,7 +46,8 @@ describe.skipIf(!live)('Persistent report submission notifications', () => {
           expect(notification.title).toMatch(/Submitted \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$/);
         }
       } finally {
-        await request('rpc/report_action', 'POST', { rid: id, act: 'archived' });
+        const cleanup = await request('rpc/report_action', 'POST', { rid: id, act: 'withdrawn' });
+        expect(cleanup.ok).toBe(true);
       }
       const afterUpdate = await request(`notifications?report_id=eq.${id}&event_type=eq.report_submitted`);
       expect(await afterUpdate.json()).toHaveLength(1);
