@@ -4,5 +4,6 @@
 - [x] Secure administrator navigation and dashboard access.
 - [x] Verify lost/found submission, persistence after refresh and sign-in, unread badges, marking as read, duplicate prevention and student access denial.
 - [x] Provide beginner-friendly administrator setup instructions.
-- [ ] Assign the first administrator account (waiting for account email confirmation).
-- [ ] Verify administrator dashboard actions with the confirmed administrator account (waiting for role assignment).
+- [ ] Assign administrator access to the confirmed account matched to the requester's verified identity.
+- [ ] Verify administrator dashboard actions, student and signed-out restrictions, and existing reporting/notification flows.
+- [ ] Update exact administrator sign-in instructions and verified results without changing button colours or notification implementation.
